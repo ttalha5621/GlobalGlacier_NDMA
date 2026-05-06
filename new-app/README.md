@@ -1,86 +1,143 @@
-# Global Glacier Monitoring - NDMA
+# Global Glacier Monitoring Portal
 
-A React-based web application for monitoring global glacier changes, developed in collaboration with the National Disaster Management Authority (NDMA). This project aims to provide real-time data visualization, analysis, and alerts on glacier retreat, mass balance, and related environmental impacts to support disaster preparedness and climate research.
+An interactive React portal for visualizing glacier, snow, sea-ice, mountain-range, and flood-projection datasets for disaster monitoring and climate awareness.
 
-## Project Overview
+The portal combines Mapbox maps, NASA/GIBS raster layers, GeoServer WMS overlays, videos, and embedded geospatial dashboards into one navigation-focused application.
 
-Glaciers are critical indicators of climate change, and their monitoring is essential for predicting natural disasters such as glacial lake outburst floods (GLOFs). This app integrates satellite data, historical records, and predictive models to offer insights into glacier health worldwide.
+## Portal Experience
 
-### Key Features
+The application is designed as a full-screen monitoring dashboard:
 
-- Interactive maps displaying glacier locations and changes.
-- Data visualization for mass balance, volume, and retreat trends.
-- Alerts for high-risk areas prone to glacial hazards.
-- Integration with NDMA datasets for disaster management.
-- User-friendly dashboard for researchers and policymakers.
+- A video background creates a continuous geospatial monitoring environment.
+- A sticky top navigation bar keeps the portal title, NDMA logo, and current group marker visible.
+- A slide-out sidebar provides quick access to each monitoring module.
+- Interactive Mapbox views support pan, zoom, rotate, fullscreen, play/pause globe animation, projection switching, and layer visibility controls.
+- Video and image panels explain projection and regional glacier conditions visually.
 
-## Prerequisites
+## Main Modules
 
-- Node.js (version 14 or higher)
-- npm or yarn
-- Access to relevant data APIs (e.g., for satellite imagery)
+| Module | Route | Purpose |
+| --- | --- | --- |
+| Home | `/` | Shows three interactive global map panels for sea depth, sea ice concentration, and snow water equivalent. |
+| HKH | `/hkh` | Focuses on the Hindu Kush Himalayan region with glacier and basin visualization layers plus supporting video panels. |
+| Arctic | `/artic` | Displays Arctic monitoring visuals and geospatial context. |
+| Antarctic | `/antartic` | Displays Antarctic monitoring visuals and geospatial context. |
+| Projection | `/projection` | Presents flood projection media and supporting animated visualization. |
+| Snow Depth | `/snowdepth` | Embeds an external snow-cover map for daily global snow monitoring. |
+| Extinct Glaciers | `/extintglaciers` | Displays a GeoServer WMS layer for extinct glacier locations with visibility controls. |
+| Mountain Ranges | `/mountainranges` | Displays mountain range overlays with map controls and layer toggle support. |
+
+## Interactive Controls
+
+Map-based screens include controls depending on the module:
+
+- `+ / -`: Zoom the map.
+- Compass / drag: Rotate and reposition the map.
+- Fullscreen: Expand the map view when available.
+- Play / Pause: Start or stop automatic map rotation.
+- `2D / 3D`: Switch between globe and flat projection where supported.
+- Eye icon: Show or hide raster overlay layers where supported.
+
+## Technology Stack
+
+- React 19
+- React Router 7
+- React Bootstrap
+- Bootstrap 5
+- Mapbox GL JS
+- React Icons
+- Create React App / react-scripts
+
+## Environment Setup
+
+Create a local `.env` file in the project root:
+
+```env
+REACT_APP_MAPBOX_ACCESS_TOKEN=your_mapbox_access_token_here
+```
+
+Important:
+
+- `.env` is ignored by Git and must not be committed.
+- Use `.env.example` as the safe template.
+- Restart `npm start` after changing `.env` because Create React App loads environment variables at startup.
+- If the token is missing, Mapbox maps will not load correctly.
 
 ## Installation
 
-1. Clone the repository:
+```bash
+npm install
+```
 
-   ```bash
-   git clone <repository-url>
-   cd new-app
-   ```
+## Development
 
-2. Install dependencies:
+```bash
+npm start
+```
 
-   ```bash
-   npm install
-   ```
+Open:
 
-3. Start the development server:
+```text
+http://localhost:3000
+```
 
-   ```bash
-   npm start
-   ```
+## Production Build
 
-   Open [http://localhost:3000](http://localhost:3000) to view the app in your browser.
+```bash
+npm run build
+```
 
-## Available Scripts
+The optimized output is generated in the `build` folder.
 
-In the project directory, you can run:
+## Project Structure
 
-### `npm start`
+```text
+src/
+  component/
+    Navbar.jsx
+    Sidebar.jsx
+  config/
+    mapbox.js
+  routes/
+    Home.jsx
+    HKH.jsx
+    Artic.jsx
+    Antartic.jsx
+    Projection.jsx
+    SnowDepth.jsx
+    ExtintGlaciers.jsx
+    MountainRanges.jsx
+    HomeRoutes/
+      SeaDepth/
+      SeaIceConcentration/
+      SnowWaterEquivalent/
+```
 
-Runs the app in development mode. The page will reload on changes.
+## Data Sources
 
-### `npm test`
+The portal uses a combination of:
 
-Launches the test runner in interactive watch mode.
+- Mapbox base maps.
+- NASA GIBS raster tile services for snow and sea-ice datasets.
+- GeoServer WMS layers for custom glacier and mountain-range overlays.
+- Local video and image assets for projection and regional explanation panels.
+- External embedded snow-cover dashboard for snow depth monitoring.
 
-### `npm run build`
+## Notes For Maintainers
 
-Builds the app for production to the `build` folder.
+- Route components are lazy-loaded in `src/index.js` to reduce the initial bundle size.
+- Mapbox token access is centralized in `src/config/mapbox.js`.
+- Large media files are ignored by `.gitignore`; keep deployment media availability in mind.
+- Do not use `npm audit fix --force` without reviewing the impact because CRA can produce unsafe/broken dependency changes.
 
-### `npm run eject`
+## Recommended Workflow
 
-**Note: This is a one-way operation.** Ejects from Create React App for custom configuration.
+1. Add or update the local `.env` file.
+2. Run `npm install`.
+3. Run `npm start` for development.
+4. Test each sidebar route.
+5. Run `npm run build` before deployment.
 
-## Usage
+## Security Reminder
 
-- Navigate to the dashboard to explore glacier data.
-- Use filters to view specific regions or time periods.
-- Export reports for NDMA integration.
-
-## Contributing
-
-Contributions are welcome! Please fork the repository and submit a pull request. Ensure code follows React best practices and includes tests.
-
-## License
-
-This project is licensed under the MIT License.
-
-## Learn More
-
-- [React Documentation](https://reactjs.org/)
-- [Create React App Documentation](https://facebook.github.io/create-react-app/docs/getting-started)
-- For NDMA resources, visit [ndma.gov.pk](https://ndma.gov.pk)
-
-For issues or questions, contact the development team.
+Mapbox tokens and other service credentials must stay outside Git history. If a token is accidentally committed, rotate it in the provider dashboard and remove it from Git history before pushing.
