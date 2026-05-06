@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
   createBrowserRouter,
@@ -7,16 +7,17 @@ import {
 } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Navbar from "./component/Navbar";
-import Home from "./routes/Home";
-import HKH from "./routes/HKH";
-import Artic from "./routes/Artic";
-import Antartic from "./routes/Antartic";
 import "./App.css";
 import video from "./assets/Video_Data/bg_Animation.mp4";
-import Projection from "./routes/Projection";
-import SnowDepth from "./routes/SnowDepth";
-import ExtintGlaciers from "./routes/ExtintGlaciers";
-import MountainRanges from "./routes/MountainRanges";
+
+const Home = lazy(() => import("./routes/Home"));
+const HKH = lazy(() => import("./routes/HKH"));
+const Artic = lazy(() => import("./routes/Artic"));
+const Antartic = lazy(() => import("./routes/Antartic"));
+const Projection = lazy(() => import("./routes/Projection"));
+const SnowDepth = lazy(() => import("./routes/SnowDepth"));
+const ExtintGlaciers = lazy(() => import("./routes/ExtintGlaciers"));
+const MountainRanges = lazy(() => import("./routes/MountainRanges"));
 
 const AppLayout = () => (
   <>
@@ -34,7 +35,9 @@ const AppLayout = () => (
           Your browser does not support the video tag.
         </video>
       <Navbar />
-      <Outlet />
+      <Suspense fallback={null}>
+        <Outlet />
+      </Suspense>
     </div>
   </>
 );

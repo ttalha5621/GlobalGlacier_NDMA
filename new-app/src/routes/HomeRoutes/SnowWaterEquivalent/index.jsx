@@ -4,8 +4,9 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { FaPause, FaPlay } from 'react-icons/fa';
 import ReactDOMServer from 'react-dom/server';
 import { Col, Container, Row } from 'react-bootstrap';
+import mapboxAccessToken from '../../../config/mapbox';
 
-mapboxgl.accessToken = 'pk.eyJ1IjoiZW5ncmtpIiwiYSI6ImNrc29yeHB2aDBieDEydXFoY240bXExcWoifQ.WS7GVtVGZb4xgHn9dleszQ';
+mapboxgl.accessToken = mapboxAccessToken;
 
 const Home = () => {
     const mapRef = useRef(null);

@@ -3,14 +3,16 @@ import { FaPause, FaPlay } from 'react-icons/fa';
 import ReactDOMServer from 'react-dom/server';
 import { Col, Row } from 'react-bootstrap';
 import video1 from '../assets/Video_Data/Video_for_HKH.mp4';
-import video2 from '../assets/Video_Data/3.mp4';
+import video2 from '../assets/Video_Data/HKH basin.mp4';
 import mapboxgl from 'mapbox-gl';
-mapboxgl.accessToken = 'pk.eyJ1IjoibmVvYzIwMjMiLCJhIjoiY2x1aTBubHAwMjYzOTJqcGc2cGFhMHU2ciJ9.tFU9_qFCY02qCvfiPMPDUg';
+import mapboxAccessToken from '../config/mapbox';
+
+mapboxgl.accessToken = mapboxAccessToken;
 
 const LAYERS = [
     {
         name: 'Glaciers',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             opacity: 1,
             layers: 'global_snow_cover_dynamics:glaciers',
@@ -22,7 +24,7 @@ const LAYERS = [
     },
     {
         name: 'Rivers',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:rivers',
             bbox: [-164.887436, -36.969445, 160.763596, 71.392490],
@@ -33,7 +35,7 @@ const LAYERS = [
     },
     {
         name: 'Basins',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:basins',
             bbox: [57.727623, 9.239246, 119.992851, 49.111881],
@@ -44,7 +46,7 @@ const LAYERS = [
     },
     {
         name: 'HKH',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:hkh',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -55,7 +57,7 @@ const LAYERS = [
     },
     {
         name: 'Himalaya',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:Himalaya',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -66,7 +68,7 @@ const LAYERS = [
     },
     {
         name: 'HinduKush',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:HinduKush',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -77,7 +79,7 @@ const LAYERS = [
     },
     {
         name: 'Karakoram',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:Karakoram',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -88,7 +90,7 @@ const LAYERS = [
     },
     {
         name: 'GLOF',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:GLOF',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -98,8 +100,8 @@ const LAYERS = [
         opacity: 0.6
     },
     {
-        name: '2015',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2016',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2015',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -109,8 +111,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2016',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2017',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2016',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -120,8 +122,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2017',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2018',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2017',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -131,8 +133,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2018',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2019',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2018',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -142,8 +144,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2019',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2020',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2019',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -153,8 +155,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2020',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2021',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2020',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -164,8 +166,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2021',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2022',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2021',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -175,8 +177,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2022',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2023',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2022',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -186,8 +188,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2023',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2024',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2023',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -197,8 +199,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2024',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2025',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2024',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -208,8 +210,8 @@ const LAYERS = [
         opacity: 0.8
     },
     {
-        name: '2025',
-        tiles: 'http://172.18.1.84:8080/geoserver/global_snow_cover_dynamics/wms',
+        name: '2026',
+        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2025',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],

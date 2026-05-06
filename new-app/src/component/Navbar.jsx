@@ -27,7 +27,7 @@ function Navbar() {
                         <div className="navbar-title fw-bold">Global Glacier Monitoring Portal</div>
                     </div>
                     <div className="right">
-                        <div className="navbar-title fw-bold bg-white px-2" style={{ color: 'green', borderRadius: '5px' }}>G-5</div>
+                        <div className="navbar-title fw-bold bg-white px-2" style={{ color: 'green', borderRadius: '5px' }}>G-6</div>
                     </div>
                 </div>
             <nav className={sidebar ? "nav-menu active" : "nav-menu"}>

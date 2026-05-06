@@ -4,7 +4,9 @@ import { FaPause, FaPlay, FaEye, FaEyeSlash } from 'react-icons/fa';
 import ReactDOMServer from 'react-dom/server';
 
 import mapboxgl from 'mapbox-gl';
-mapboxgl.accessToken = 'pk.eyJ1IjoiZW5ncmtpIiwiYSI6ImNrc29yeHB2aDBieDEydXFoY240bXExcWoifQ.WS7GVtVGZb4xgHn9dleszQ';
+import mapboxAccessToken from '../config/mapbox';
+
+mapboxgl.accessToken = mapboxAccessToken;
 
 const ExtintGlaciers = () => {
     const mapRef = useRef(null);

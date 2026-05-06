@@ -10,7 +10,7 @@ export const SidebarData = [
         cName: "nav-text",
     },
     {
-        title: "Artic",
+        title: "Arctic",
         path: "/artic",
         cName: "nav-text",
     },
