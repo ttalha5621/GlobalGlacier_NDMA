@@ -38,7 +38,7 @@ const MountainRanges = () => {
             map.addSource('seasurfacecurrent', {
                 'type': 'raster',
                 'tiles': [
-                    'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms?service=WMS&version=1.1.0&request=GetMap&layers=global_snow_cover_dynamics%3AMountainRanges&bbox={bbox-epsg-3857}&width=256&height=256&srs=EPSG%3A3857&styles=&format=image/png&transparent=true'
+                    'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms?service=WMS&version=1.1.0&request=GetMap&layers=global_snow_cover_dynamics%3AMountainRanges&bbox={bbox-epsg-3857}&width=256&height=256&srs=EPSG%3A3857&styles=&format=image/png&transparent=true'
                 ],
                 'tileSize': 512
             });

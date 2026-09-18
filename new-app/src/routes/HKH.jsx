@@ -5,6 +5,7 @@ import { Col, Row } from 'react-bootstrap';
 import video1 from '../assets/Video_Data/Video_for_HKH.mp4';
 import video2 from '../assets/Video_Data/HKH basin.mp4';
 import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
 import mapboxAccessToken from '../config/mapbox';
 
 mapboxgl.accessToken = mapboxAccessToken;
@@ -12,7 +13,7 @@ mapboxgl.accessToken = mapboxAccessToken;
 const LAYERS = [
     {
         name: 'Glaciers',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             opacity: 1,
             layers: 'global_snow_cover_dynamics:glaciers',
@@ -24,7 +25,7 @@ const LAYERS = [
     },
     {
         name: 'Rivers',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:rivers',
             bbox: [-164.887436, -36.969445, 160.763596, 71.392490],
@@ -35,7 +36,7 @@ const LAYERS = [
     },
     {
         name: 'Basins',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:basins',
             bbox: [57.727623, 9.239246, 119.992851, 49.111881],
@@ -46,7 +47,7 @@ const LAYERS = [
     },
     {
         name: 'HKH',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:hkh',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -57,7 +58,7 @@ const LAYERS = [
     },
     {
         name: 'Himalaya',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:Himalaya',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -68,7 +69,7 @@ const LAYERS = [
     },
     {
         name: 'HinduKush',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:HinduKush',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -79,7 +80,7 @@ const LAYERS = [
     },
     {
         name: 'Karakoram',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:Karakoram',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -90,7 +91,7 @@ const LAYERS = [
     },
     {
         name: 'GLOF',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:GLOF',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -101,7 +102,7 @@ const LAYERS = [
     },
     {
         name: '2016',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2015',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -112,7 +113,7 @@ const LAYERS = [
     },
     {
         name: '2017',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2016',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -123,7 +124,7 @@ const LAYERS = [
     },
     {
         name: '2018',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2017',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -134,7 +135,7 @@ const LAYERS = [
     },
     {
         name: '2019',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2018',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -145,7 +146,7 @@ const LAYERS = [
     },
     {
         name: '2020',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2019',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -156,7 +157,7 @@ const LAYERS = [
     },
     {
         name: '2021',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2020',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -167,7 +168,7 @@ const LAYERS = [
     },
     {
         name: '2022',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2021',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -178,7 +179,7 @@ const LAYERS = [
     },
     {
         name: '2023',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2022',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -189,7 +190,7 @@ const LAYERS = [
     },
     {
         name: '2024',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2023',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -200,7 +201,7 @@ const LAYERS = [
     },
     {
         name: '2025',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2024',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -211,7 +212,7 @@ const LAYERS = [
     },
     {
         name: '2026',
-        tiles: 'http://172.18.1.73:8080/geoserver/global_snow_cover_dynamics/wms',
+        tiles: 'http://172.18.1.70:8080/geoserver/global_snow_cover_dynamics/wms',
         params: {
             layers: 'global_snow_cover_dynamics:2025',
             bbox: [60.853882, 15.957886, 105.044678, 39.318726],
@@ -223,101 +224,126 @@ const LAYERS = [
 ];
 
 const HKH = React.memo(() => {
+    const mapContainerRef = useRef(null);
     const mapRef = useRef(null);
     const intervalId = useRef(null);
     const userInteracting = useRef(false);
+    const isPlayingRef = useRef(true);
+    const playPauseButtonRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(true);
     const [activeLayers, setActiveLayers] = useState([]);
 
     useEffect(() => {
-        let map;
-        import('mapbox-gl').then(mapboxgl => {
-            map = new mapboxgl.Map({
-                container: 'map',
-                style: 'mapbox://styles/mapbox/satellite-streets-v11',
-                zoom: 2.5,
-                center: [69.3451, 30.3753],
-                projection: 'mercator',
-            });
+        if (!mapContainerRef.current || mapRef.current) return;
 
-            mapRef.current = map;
-
-            map.addControl(new mapboxgl.NavigationControl(), 'top-right');
-
-            map.on('load', () => {
-                if (map.getLayer('seasurfacecurrent')) {
-                    map.removeLayer('seasurfacecurrent');
-                    map.removeSource('seasurfacecurrent');
-                }
-
-                const togglePlayPause = () => {
-                    setIsPlaying(!isPlaying);
-                    if (!isPlaying) {
-                        userInteracting.current = false;
-                    }
-                };
-
-                const playPauseButton = document.createElement('button');
-                playPauseButton.className = 'mapboxgl-ctrl-icon mapboxgl-ctrl-play-pause';
-                playPauseButton.type = 'button';
-                playPauseButton.onclick = togglePlayPause;
-                playPauseButton.innerHTML = ReactDOMServer.renderToString(isPlaying ? <FaPause /> : <FaPlay />);
-
-                const playPauseControl = document.createElement('div');
-                playPauseControl.className = 'mapboxgl-ctrl mapboxgl-ctrl-group';
-                playPauseControl.appendChild(playPauseButton);
-
-                map.addControl({
-                    onAdd: () => playPauseControl,
-                    onRemove: () => playPauseControl.parentNode.removeChild(playPauseControl)
-                }, 'top-right');
-            });
-
-            const secondsPerRevolution = 120;
-            const maxSpinZoom = 10;
-            const slowSpinZoom = 1;
-
-            const spinGlobe = () => {
-                const zoom = map.getZoom();
-                if (isPlaying && !userInteracting.current && zoom < maxSpinZoom) {
-                    let distancePerSecond = 360 / secondsPerRevolution;
-                    if (zoom > slowSpinZoom) {
-                        const zoomDif = (maxSpinZoom - zoom) / (maxSpinZoom - slowSpinZoom);
-                        distancePerSecond *= zoomDif;
-                    }
-                    const center = map.getCenter();
-                    center.lng -= distancePerSecond;
-                    map.easeTo({ center, duration: 1000, easing: (n) => n });
-                }
-            };
-
-            intervalId.current = setInterval(spinGlobe, 1000);
-
-            const handleMouseDown = () => {
-                if (!isPlaying) {
-                    userInteracting.current = true;
-                }
-            };
-
-            const handleMouseUp = () => {
-                if (!isPlaying) {
-                    userInteracting.current = false;
-                    spinGlobe();
-                }
-            };
-
-            map.on('mousedown', handleMouseDown);
-            map.on('mouseup', handleMouseUp);
-            map.on('dragend', handleMouseUp);
-            map.on('pitchend', handleMouseUp);
-            map.on('rotateend', handleMouseUp);
-            map.on('moveend', spinGlobe);
-
-            return () => {
-                clearInterval(intervalId.current);
-                map.remove();
-            };
+        const map = new mapboxgl.Map({
+            container: mapContainerRef.current,
+            style: 'mapbox://styles/mapbox/satellite-streets-v11',
+            zoom: 2.5,
+            center: [69.3451, 30.3753],
+            projection: 'mercator',
         });
+
+        mapRef.current = map;
+
+        map.addControl(
+            new mapboxgl.NavigationControl({
+                showCompass: true,
+                showZoom: true,
+                visualizePitch: true,
+            }),
+            'top-right'
+        );
+
+        map.on('load', () => {
+            const playPauseButton = document.createElement('button');
+            playPauseButton.className = 'mapboxgl-ctrl-icon mapboxgl-ctrl-play-pause';
+            playPauseButton.type = 'button';
+            playPauseButton.title = isPlayingRef.current ? 'Pause map animation' : 'Play map animation';
+            playPauseButton.setAttribute('aria-label', playPauseButton.title);
+            playPauseButton.innerHTML = ReactDOMServer.renderToString(isPlayingRef.current ? <FaPause /> : <FaPlay />);
+            playPauseButton.onclick = () => {
+                setIsPlaying(prev => {
+                    const next = !prev;
+                    isPlayingRef.current = next;
+                    userInteracting.current = !next;
+                    return next;
+                });
+            };
+            playPauseButtonRef.current = playPauseButton;
+
+            const playPauseControl = document.createElement('div');
+            playPauseControl.className = 'mapboxgl-ctrl mapboxgl-ctrl-group';
+            playPauseControl.appendChild(playPauseButton);
+
+            map.addControl({
+                onAdd: () => playPauseControl,
+                onRemove: () => {
+                    if (playPauseControl.parentNode) {
+                        playPauseControl.parentNode.removeChild(playPauseControl);
+                    }
+                }
+            }, 'top-right');
+        });
+
+        const secondsPerRevolution = 120;
+        const maxSpinZoom = 10;
+        const slowSpinZoom = 1;
+
+        const spinGlobe = () => {
+            const zoom = map.getZoom();
+            if (isPlayingRef.current && !userInteracting.current && zoom < maxSpinZoom) {
+                let distancePerSecond = 360 / secondsPerRevolution;
+                if (zoom > slowSpinZoom) {
+                    const zoomDif = (maxSpinZoom - zoom) / (maxSpinZoom - slowSpinZoom);
+                    distancePerSecond *= zoomDif;
+                }
+                const center = map.getCenter();
+                center.lng -= distancePerSecond;
+                map.easeTo({ center, duration: 1000, easing: (n) => n });
+            }
+        };
+
+        intervalId.current = setInterval(spinGlobe, 1000);
+
+        const handleMouseDown = () => {
+            userInteracting.current = true;
+        };
+
+        const handleMouseUp = () => {
+            userInteracting.current = false;
+            spinGlobe();
+        };
+
+        map.on('mousedown', handleMouseDown);
+        map.on('mouseup', handleMouseUp);
+        map.on('dragend', handleMouseUp);
+        map.on('pitchend', handleMouseUp);
+        map.on('rotateend', handleMouseUp);
+        map.on('moveend', spinGlobe);
+
+        return () => {
+            clearInterval(intervalId.current);
+            map.off('mousedown', handleMouseDown);
+            map.off('mouseup', handleMouseUp);
+            map.off('dragend', handleMouseUp);
+            map.off('pitchend', handleMouseUp);
+            map.off('rotateend', handleMouseUp);
+            map.off('moveend', spinGlobe);
+            map.remove();
+            mapRef.current = null;
+            playPauseButtonRef.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
+        isPlayingRef.current = isPlaying;
+        if (playPauseButtonRef.current) {
+            const title = isPlaying ? 'Pause map animation' : 'Play map animation';
+            playPauseButtonRef.current.title = title;
+            playPauseButtonRef.current.setAttribute('aria-label', title);
+            playPauseButtonRef.current.innerHTML = ReactDOMServer.renderToString(isPlaying ? <FaPause /> : <FaPlay />);
+        }
     }, [isPlaying]);
 
     // Toggle layer visibility
@@ -402,7 +428,7 @@ const HKH = React.memo(() => {
         <Suspense fallback={<div>Loading...</div>}>
             <Row className='px-2'>
                 <Col md={8} className='px-3' style={{ position: 'relative' }}>
-                    <div id="map" className='mt-3 pt-3 i-border position-relative' style={{
+                    <div ref={mapContainerRef} id="map" className='mt-3 pt-3 i-border position-relative' style={{
                         width: '100%',
                         height: '88.5vh',
                         borderRadius: '10px'
