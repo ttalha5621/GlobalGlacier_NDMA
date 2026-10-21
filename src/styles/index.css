@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --color-brand-blue: #3b82f6;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-emerald: #10b981;
+  --color-brand-purple: #8b5cf6;
+  --color-brand-orange: #f97316;
+  --color-brand-amber: #f59e0b;
+  --color-brand-red: #ef4444;
+}
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  --bg: #050a1a;
+  --bg-grad:
+    radial-gradient(1200px 700px at 8% -10%, rgba(37, 99, 235, 0.35), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(139, 92, 246, 0.28), transparent 60%),
+    radial-gradient(900px 700px at 60% 120%, rgba(6, 182, 212, 0.25), transparent 60%),
+    linear-gradient(160deg, #050a1a 0%, #0a1230 55%, #061a24 100%);
+  --text: #e7edf8;
+  --text-muted: #93a3c0;
+  --text-faint: #6b7a96;
+  --glass: rgba(13, 22, 48, 0.62);
+  --glass-strong: rgba(10, 17, 38, 0.82);
+  --glass-soft: rgba(255, 255, 255, 0.04);
+  --glass-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(148, 178, 255, 0.14);
+  --border-strong: rgba(148, 178, 255, 0.26);
+  --shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6);
+  --ring: rgba(56, 189, 248, 0.8);
+  --brand-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 55%, #10b981 100%);
+  --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --warm-grad: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #eef3fb;
+  --bg-grad:
+    radial-gradient(1200px 700px at 8% -10%, rgba(59, 130, 246, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 60% 120%, rgba(6, 182, 212, 0.18), transparent 60%),
+    linear-gradient(160deg, #f4f7fd 0%, #e9f0fb 55%, #e8f6f6 100%);
+  --text: #0d1a33;
+  --text-muted: #4a5a78;
+  --text-faint: #71809c;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --glass-soft: rgba(15, 40, 90, 0.04);
+  --glass-hover: rgba(15, 40, 90, 0.07);
+  --border: rgba(30, 64, 175, 0.13);
+  --border-strong: rgba(30, 64, 175, 0.24);
+  --shadow: 0 10px 34px -14px rgba(15, 35, 80, 0.28);
+  --ring: rgba(37, 99, 235, 0.75);
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ---------- Glass primitives ---------- */
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+@utility glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+@utility glass-soft {
+  background: var(--glass-soft);
+  border: 1px solid var(--border);
+}
+@utility text-muted { color: var(--text-muted); }
+@utility text-faint { color: var(--text-faint); }
+@utility text-main { color: var(--text); }
+@utility border-glass { border-color: var(--border); }
+@utility bg-brand-grad { background-image: var(--brand-grad); }
+@utility bg-accent-grad { background-image: var(--accent-grad); }
+@utility bg-warm-grad { background-image: var(--warm-grad); }
+@utility text-grad {
+  background-image: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility hover-glass {
+  &:hover { background: var(--glass-hover); }
+}
+@utility gradient-border {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--brand-grad);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Focus & a11y ---------- */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.sr-only-focusable:focus { position: static; width: auto; height: auto; clip: auto; }
+
+/* ---------- Scrollbars ---------- */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+
+/* ---------- Range slider ---------- */
+input[type="range"].slider {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, #06b6d4 var(--val, 50%), var(--border-strong) var(--val, 50%));
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 2px solid #06b6d4; cursor: pointer;
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #06b6d4; cursor: pointer;
+}
+
+/* ---------- Mapbox overrides (keep built-in controls on-brand) ---------- */
+.mapboxgl-ctrl-group {
+  background: var(--glass-strong) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+}
+.mapboxgl-ctrl-group button { width: 34px !important; height: 34px !important; }
+.mapboxgl-ctrl-group button + button { border-top: 1px solid var(--border) !important; }
+[data-theme="dark"] .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon { filter: invert(1) brightness(1.4); }
+.mapboxgl-ctrl-scale {
+  background: var(--glass-strong) !important; color: var(--text) !important;
+  border-color: var(--text-muted) !important; border-radius: 4px; font-size: 10px;
+}
+.mapboxgl-ctrl-attrib { background: transparent !important; font-size: 10px; }
+.mapboxgl-ctrl-attrib a { color: var(--text-faint) !important; }
+.mapboxgl-popup-content {
+  background: var(--glass-strong) !important; color: var(--text);
+  backdrop-filter: blur(16px); border: 1px solid var(--border-strong);
+  border-radius: 14px !important; box-shadow: var(--shadow) !important; padding: 12px 14px !important;
+  font-family: var(--font-sans);
+}
+.mapboxgl-popup-tip { display: none; }
+.mapboxgl-popup-close-button { color: var(--text-muted); font-size: 18px; padding: 2px 8px; }
+
+/* ---------- Google Translate: keep the widget, hide its chrome ---------- */
+.goog-te-banner-frame, .skiptranslate iframe, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+#google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
